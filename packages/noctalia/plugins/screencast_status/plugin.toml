@@ -1,0 +1,12 @@
+id = "plusgut/screencast_status"
+name = "Screen Capture Status"
+version = "1.0.0"
+plugin_api = 24
+author = "plusgut"
+description = "Shows whether a desktop portal screen capture stream is active in PipeWire."
+icon = "video"
+dependencies = ["pw-dump"]
+
+[[widget]]
+id = "status"
+entry = "status.luau"

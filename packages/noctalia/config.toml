@@ -327,6 +327,15 @@ tab_previous = ["shift+iso_left_tab"]
 
 # ── Bar ───────────────────────────────────────────────────────────────────────
 
+[plugins]
+enabled = ["plusgut/screencast_status"]
+
+[[plugins.source]]
+name = "local"
+kind = "path"
+location = "~/nixos/packages/noctalia/plugins"
+enabled = true
+
 [bar.main]
 position           = "top"          # top | bottom | left | right
 thickness          = 34
@@ -350,7 +359,7 @@ capsule            = false
 
 start  = ["workspaces"]
 center = ["clock"]
-end    = ["tray", "notifications", "volume", "battery", "session"]
+end    = ["screencast_status", "tray", "notifications", "volume", "battery", "session"]
 
 # Commands for the bar margin outside widget sections (dead zone):
 # [bar.main.dead_zone.actions]
@@ -370,6 +379,9 @@ end    = ["tray", "notifications", "volume", "battery", "session"]
 [widget.workspaces]
 hide_when_empty     = false
 active_pill_size    = 1.0
+
+[widget.screencast_status]
+type = "plusgut/screencast_status:status"
 
 # ── Dock ──────────────────────────────────────────────────────────────────────
 
