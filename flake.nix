@@ -242,6 +242,11 @@
 
           programs.mango = {
             enable = true;
+            package = pkgs.mango.overrideAttrs (oldAttrs: {
+              patches = (oldAttrs.patches or [ ]) ++ [
+                ./packages/mango/capture-shield-title.patch
+              ];
+            });
           };
 
           programs.river-classic = {

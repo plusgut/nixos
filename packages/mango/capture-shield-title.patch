@@ -1,0 +1,50 @@
+diff --git a/src/manage/client.c b/src/manage/client.c
+--- a/src/manage/client.c
++++ b/src/manage/client.c
+@@ -23,6 +23,7 @@
+ #include "mango/manage/tab.h"
+ #include "mango/manage/xwayland_primary.h"
+ #include "mango/overview/overview.h"
++#include "mango/shield/capture_shield.h"
+ #include "mango/switcher/switcher.h"
+ #include "mango/workspace_overview/workspace_overview.h"
+ #include <fcntl.h>
+@@ -31,6 +32,8 @@
+ #include <scenefx/types/fx/clipped_region.h>
+ #include <scenefx/types/wlr_scene.h>
+ #include <unistd.h>
++#include <wlr/types/wlr_damage_ring.h>
++#include <wlr/types/wlr_output.h>
+ #include <wlr/types/wlr_alpha_modifier_v1.h>
+ #include <wlr/types/wlr_buffer.h>
+ #include <wlr/types/wlr_color_management_v1.h>
+@@ -2882,6 +2885,29 @@ void handle_client_set_title(struct wl_listener *listener, void *data) {
+ 		return;
+ 
+ 	const char *title = client_get_title(c);
++	const char *appid = client_get_appid(c);
++	int32_t shield_when_capture = 0;
++
++	/* Follow title changes (e.g. browser tabs), using the same rule order as
++	 * config reloads, without reapplying placement or other window rules. */
++	for (int32_t i = 0; i < config.window_rules_count; i++) {
++		const ConfigWinRule *r = &config.window_rules[i];
++		if (r->shield_when_capture >= 0 &&
++			is_window_rule_matches(r, appid ? appid : broken,
++								   title ? title : broken)) {
++			shield_when_capture = r->shield_when_capture;
++		}
++	}
++
++	if (c->shield_when_capture != shield_when_capture) {
++		c->shield_when_capture = shield_when_capture;
++		client_update_capture_shield(c);
++		if (c->mon && c->mon->scene_output) {
++			wlr_damage_ring_add_whole(&c->mon->scene_output->damage_ring);
++			wlr_output_schedule_frame(c->mon->wlr_output);
++		}
++	}
++
+ 	client_update_group_bar_title(c);
+ 	client_update_tab_bar_title(c);
+ 	title_message_bar_update_title(c);
