@@ -1,0 +1,4 @@
+{
+  "settings.token_file.label": "Jira token file",
+  "settings.token_file.description": "File containing your Jira personal access token."
+}

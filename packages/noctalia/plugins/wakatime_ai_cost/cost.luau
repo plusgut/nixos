@@ -1,7 +1,7 @@
 --!nonstrict
 
 local fetching = false
-local refreshHint = "Refreshes every 5 minutes. Click to refresh."
+local refreshHint = "Refreshes every minute. Click to refresh."
 
 local function showUnavailable(message)
     barWidget.setText("—")
@@ -19,7 +19,7 @@ local function showCost(data)
     if data.cost > 50 then
         color = "error"
     elseif data.cost > 20 then
-        color = "warning"
+        color = "#aa9222"
     end
 
     barWidget.setText(string.format("$%.2f", data.cost))
@@ -87,5 +87,5 @@ end
 
 barWidget.setGlyph("robot")
 showUnavailable("Loading today's estimate…")
-noctalia.setUpdateInterval(300000)
+noctalia.setUpdateInterval(60000)
 update()

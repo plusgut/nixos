@@ -1,0 +1,19 @@
+id = "plusgut/jira_todo"
+name = "Jira To Do"
+version = "1.0.0"
+plugin_api = 24
+author = "plusgut"
+description = "Counts issues in the To Do column of Jira board 46. Click to refresh."
+icon = "clipboard-list"
+dependencies = ["bash", "curl", "jq", "xdg-open"]
+
+[[widget]]
+id = "count"
+entry = "count.luau"
+
+[[widget.setting]]
+key = "token_file"
+type = "file"
+label_key = "settings.token_file.label"
+description_key = "settings.token_file.description"
+default = "~/.jira-token"

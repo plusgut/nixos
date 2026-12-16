@@ -1,7 +1,7 @@
 --!nonstrict
 
 local fetching = false
-local refreshHint = "Refreshes every 5 minutes. Click to refresh."
+local refreshHint = "Refreshes every minute. Click to refresh."
 
 local function showUnavailable(message)
     barWidget.setText("—")
@@ -81,5 +81,5 @@ end
 
 barWidget.setGlyph("code")
 showUnavailable("Loading today's coding time…")
-noctalia.setUpdateInterval(300000)
+noctalia.setUpdateInterval(60000)
 update()
