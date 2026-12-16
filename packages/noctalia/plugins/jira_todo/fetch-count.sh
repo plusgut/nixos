@@ -42,12 +42,12 @@ if [[ $(printf '%s' "$column" | jq '.statuses | length') == 0 ]]; then
 fi
 
 jql=$(printf '%s' "$column" | jq -r '
-  "status in (" + (.statuses | join(",")) + ")"
+  "status in (" + (.statuses | join(",")) + ") AND assignee IS EMPTY"
   + (if .subquery == "" then "" else " AND (" + .subquery + ")" end)
 ')
 
-# The board endpoint applies the board filter. Add the Kanban subquery and the
-# column status IDs, and use total rather than the size of a paginated result.
+# The board endpoint applies the board filter. Restrict it to unassigned issues
+# in the column and Kanban subquery, using total rather than the page size.
 count=$(jira_get "$board_api/issue" --get \
   --data-urlencode "jql=$jql" --data-urlencode 'maxResults=1' --data-urlencode 'fields=key' \
   | jq -er '.total | if type == "number" and . >= 0 and floor == . then . else error("Missing Jira issue count") end')

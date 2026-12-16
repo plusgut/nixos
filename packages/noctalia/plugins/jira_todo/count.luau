@@ -50,7 +50,7 @@ function update()
         barWidget.setText(string.format("%.0f", data.count))
         barWidget.setColor(color)
         barWidget.setGlyphColor(color)
-        barWidget.setTooltip(string.format("%s: %.0f issues\n%s · Board 46\n%s", data.column, data.count, data.board, refreshHint))
+        barWidget.setTooltip(string.format("Unassigned in %s: %.0f\n%s · Board 46\n%s", data.column, data.count, data.board, refreshHint))
     end)
 
     if not launched then

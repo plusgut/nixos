@@ -3,7 +3,7 @@ name = "Jira To Do"
 version = "1.0.0"
 plugin_api = 24
 author = "plusgut"
-description = "Counts issues in the To Do column of Jira board 46. Click to refresh."
+description = "Counts unassigned issues in the To Do column of Jira board 46. Click to refresh."
 icon = "clipboard-list"
 dependencies = ["bash", "curl", "jq", "xdg-open"]
 
