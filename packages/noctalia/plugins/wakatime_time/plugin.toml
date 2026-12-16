@@ -1,0 +1,12 @@
+id = "plusgut/wakatime_time"
+name = "WakaTime Coding Time"
+version = "1.0.0"
+plugin_api = 24
+author = "plusgut"
+description = "Today's total coding time from WakaTime. Click to refresh."
+icon = "code"
+dependencies = ["bash", "wakatime-cli", "curl", "jq"]
+
+[[widget]]
+id = "time"
+entry = "time.luau"

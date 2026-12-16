@@ -1,0 +1,12 @@
+id = "plusgut/wakatime_ai_cost"
+name = "WakaTime AI Cost"
+version = "1.0.0"
+plugin_api = 24
+author = "plusgut"
+description = "Today's estimated AI cost in USD from WakaTime. Click to refresh."
+icon = "robot"
+dependencies = ["bash", "wakatime-cli", "curl", "jq"]
+
+[[widget]]
+id = "cost"
+entry = "cost.luau"

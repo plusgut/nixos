@@ -326,7 +326,7 @@ tab_previous = ["shift+iso_left_tab"]
 # ── Bar ───────────────────────────────────────────────────────────────────────
 
 [plugins]
-enabled = ["plusgut/screencast_status"]
+enabled = ["plusgut/screencast_status", "plusgut/wakatime_ai_cost", "plusgut/wakatime_time"]
 
 [[plugins.source]]
 name = "local"
@@ -355,7 +355,7 @@ capsule            = false
 # capsule_opacity  = 1.0
 # capsule_border   = "outline"      # uncomment for a border on all widgets
 
-start  = ["workspaces"]
+start  = ["workspaces", "wakatime_ai_cost", "wakatime_time"]
 center = ["clock"]
 end    = ["screencast_status", "tray", "notifications", "volume", "battery", "session"]
 
@@ -380,6 +380,12 @@ active_pill_size    = 1.0
 
 [widget.screencast_status]
 type = "plusgut/screencast_status:status"
+
+[widget.wakatime_ai_cost]
+type = "plusgut/wakatime_ai_cost:cost"
+
+[widget.wakatime_time]
+type = "plusgut/wakatime_time:time"
 
 # ── Dock ──────────────────────────────────────────────────────────────────────
 
