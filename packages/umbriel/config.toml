@@ -254,7 +254,7 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
 "XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_SINK@ 5%+", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_SINK@ 5%+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_SINK@ 5%-", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_SINK@ toggle", allow_when_locked = true, repeat = false }
 "XF86MonBrightnessUp" = { action = "spawn brightnessctl set +5%", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn brightnessctl set -5%", allow_when_locked = true }
