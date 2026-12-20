@@ -153,7 +153,8 @@
             ssh-add
             if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
               # river -c $XDG_CONFIG_HOME/river/init.fish
-              mango -c $XDG_CONFIG_HOME/mango/config.conf
+              # mango -c $XDG_CONFIG_HOME/mango/config.conf
+              start-umbriel
             fi
           '';
 
@@ -249,7 +250,7 @@
             });
           };
 
-          programs.river-classic = {
+          programs.umbriel = {
             enable = true;
           };
 
