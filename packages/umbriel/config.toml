@@ -357,6 +357,10 @@ extent_presets = [0.333, 0.5, 0.667]
 # [layout.stacking.drop_zone_actions]
 # top = "maximize"
 
+[layout.master]
+default_width_fraction = 0.55
+new_on_top = false
+
 [layout.scrolling]
 default_extent_fraction = 0.5
 # Center the window picked in the overview, as column-center would.
@@ -387,6 +391,9 @@ default_extent_fraction = 0.5
 # Workspaces
 # https://docs.noctalia.dev/umbriel/workspaces/#global-workspace-settings
 #
+[output.eDP-1]
+min_workspaces = 5
+
 # [workspaces]
 # back_and_forth = true # Selecting the active workspace returns to the previous one.
 # skip_empty = true # Next/previous actions and swipes skip empty workspaces; direct selection still reaches them.
@@ -406,6 +413,14 @@ default_extent_fraction = 0.5
 # shader = "glass.glsl"
 # [[window_rule]]
 # backdrop_effect = "glass" # "off" restores the configured native blur.
+
+[[window_rule]]
+match.title = "WhatsApp"
+block_capture = true
+
+# [[window_rule]]
+# match.workspace = 5
+# block_capture = true
 
 # Blur windows over the cached wallpaper blur. Set blur_optimized = false to
 # include overlapping windows behind them, at a GPU cost on every frame that
