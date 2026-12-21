@@ -21,6 +21,9 @@ end
 local function isPortalScreenSource(props)
     if props["media.class"] ~= "Video/Source" then return false end
 
+    -- Umbriel identifies screen streams by role rather than a portal node name.
+    if props["media.role"] == "Screen" then return true end
+
     local name = props["node.name"] or ""
     local mediaName = props["media.name"] or ""
     return name:find("xdg-desktop-portal", 1, true) ~= nil
