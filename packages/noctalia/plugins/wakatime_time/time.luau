@@ -6,6 +6,7 @@ local refreshHint = "Refreshes every 3 minutes. Click to refresh."
 local function showUnavailable(message)
     barWidget.setText("—")
     barWidget.setColor("on_surface_variant")
+    barWidget.setGlyphColor("on_surface_variant")
     barWidget.setTooltip("WakaTime coding time unavailable\n" .. message .. "\n" .. refreshHint)
 end
 
