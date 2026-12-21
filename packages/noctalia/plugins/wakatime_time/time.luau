@@ -25,6 +25,7 @@ local function showTime(data)
     local duration = formatDuration(data.grand_total.total_seconds)
     barWidget.setText(duration)
     barWidget.setColor("on_surface")
+    barWidget.setGlyphColor("on_surface")
 
     local lines = { "Today's total coding time: " .. duration }
     local range = data.range
